@@ -1,0 +1,16 @@
+export const recognition = [
+  { id: '01', title: 'Special Recognition · IEEE Region 10 Student Project Video Contest', detail: 'AI and robotics · 2023' },
+  { id: '02', title: 'Participation · IEEE YESS12 Innovation Challenge', detail: 'Medical Robot for COVID-19 Patients · 2020' },
+  { id: '03', title: 'Champion · TechShield', detail: 'Innovation Challenge and Maker Fair · 2020' },
+  { id: '04', title: 'Honorable Mention · IEEE YESS12 Innovation Challenge', detail: 'Disaster Managing Scout Rover · 2020' },
+  { id: '05', title: 'Appreciation · Tech Spark Project Video Contest', detail: 'Trailblazer · 2021' },
+  { id: '06', title: 'Excellent Innovation Award · RUET', detail: 'First runner-up in the IEEE Region 10 undergraduate student project video contest · 2023' },
+  { id: '07', title: 'Excellent Performance Award · RUET', detail: 'First runner-up in the Innovation Challenge Pilot Event · 2021' },
+  { id: '08', title: 'Excellent Performance Award · RUET', detail: 'Recognition across multiple design and innovation events' },
+  { id: '09', title: 'Excellent Performance Award · RUET', detail: 'Recognition as TechShield champion' },
+  { id: '10', title: 'Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning', detail: 'DeepLearning.AI' },
+  { id: '11', title: 'Introduction to Self-Driving Cars', detail: 'University of Toronto' },
+  { id: '12', title: 'Introduction to the Internet of Things and Embedded Systems', detail: 'University of California, Irvine' },
+  { id: '13', title: 'Introduction to IoT', detail: 'SkillUp by Simplilearn' },
+  { id: '14', title: 'Introduction to Robotic Process Automation', detail: 'SkillUp by Simplilearn' },
+];

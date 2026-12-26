@@ -1,0 +1,13 @@
+---
+interface Props {
+  image: string;
+  animation?: string | null;
+  alt?: string;
+  eager?: boolean;
+}
+const { image, animation, alt = '', eager = false } = Astro.props;
+---
+<picture>
+  {animation && <source media="(prefers-reduced-motion: no-preference)" srcset={`/${animation}`} data-motion-src={`/${animation}`} />}
+  <img src={`/${image}`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</picture>

@@ -1,0 +1,33 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectMedia from '../../components/ProjectMedia.astro';
+import ProjectMotion from '../../components/ProjectMotion.astro';
+import projects from '../../data/projects.json';
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Site title={project.title} section="Projects" description={project.summary}>
+  <div class="shell page-lead project-lead">
+    <a class="text-link back-link" href="/projects/">← All projects</a>
+    <p class="eyebrow">{project.category}</p>
+    <h1>{project.title}</h1>
+    {project.subtitle !== project.title && <p>{project.subtitle}</p>}
+  </div>
+  <article class="shell content-section detail-grid">
+    <div>
+      <h2>Overview</h2>
+      {project.description.split('\n\n').map((paragraph, index) => <p class:list={[index > 0 && 'mt-3']}>{paragraph}</p>)}
+      {project.technologies?.length && <div class="mt-4">
+        <h3 class="eyebrow">Technologies</h3>
+        <p>{project.technologies.join(', ')}</p>
+      </div>}
+      {project.repo && <a class="button primary" href={project.repo}>View repository <span aria-hidden="true">↗</span></a>}
+    </div>
+    {project.image && <figure>
+      <ProjectMedia image={project.image} animation={project.animation} alt={project.demoAlt ?? `Project demonstration for ${project.title}`} eager />
+      <figcaption class="media-caption">{project.demoCaption ?? project.title}{project.animation && <ProjectMotion />}</figcaption>
+    </figure>}
+  </article>
+</Site>

@@ -1,0 +1,27 @@
+---
+import Site from '../../../layouts/Site.astro';
+import GradeTable from '../../../components/GradeTable.astro';
+import grades from '../../../data/grades.json';
+---
+<Site title="Individual grades" section="Academic history" description="University course grades and grading scales for Md. Jawadul Karim.">
+  <div class="shell page-lead">
+    <a class="text-link back-link" href="/education/">← Academic history</a>
+    <h1>Individual grades</h1>
+  </div>
+  <section class="shell content-section" aria-labelledby="brac">
+    <div class="section-heading"><h2 id="brac">MSc in CSE · BRAC University</h2></div>
+    <GradeTable label="BRAC University course grades" table={grades.masters} />
+  </section>
+  <section class="shell content-section" aria-labelledby="ruet">
+    <div class="section-heading"><h2 id="ruet">BSc in ECE · RUET</h2></div>
+    <p class="mb-4">Relevant courses.</p>
+    <GradeTable label="RUET course grades" table={grades.bachelors} />
+  </section>
+  <section class="shell content-section" aria-labelledby="grading-scales">
+    <div class="section-heading"><h2 id="grading-scales">Grading scales</h2></div>
+    <div class="grade-scales">
+      <div><h3>BRAC University</h3><GradeTable label="BRAC University grading scale" table={grades.mastersScale} /></div>
+      <div><h3>RUET</h3><GradeTable label="RUET grading scale" table={grades.bachelorsScale} /></div>
+    </div>
+  </section>
+</Site>

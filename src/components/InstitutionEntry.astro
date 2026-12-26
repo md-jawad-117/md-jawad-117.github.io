@@ -1,0 +1,16 @@
+---
+interface Props {
+  entry: { title: string; organization: string; dates: string; description: string; logo: string; gradesUrl?: string };
+}
+const { entry } = Astro.props;
+---
+<article class="institution-entry">
+  <div class="institution-logo"><img src={`/media/institutions/${entry.logo}.webp`} alt="" width="100" height="70" decoding="async" /></div>
+  <div class="institution-copy">
+    <p class="organization">{entry.organization}</p>
+    <h3>{entry.title}</h3>
+    <p class="institution-description">{entry.description}</p>
+    {entry.gradesUrl && <a class="text-link" href={entry.gradesUrl} aria-label={`View individual grades for ${entry.organization}`}>View individual grades <span aria-hidden="true">→</span></a>}
+  </div>
+  <p class="institution-date">{entry.dates}</p>
+</article>

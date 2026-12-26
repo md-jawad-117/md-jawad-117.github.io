@@ -1,0 +1,29 @@
+<button type="button" class="motion-button" data-motion-control hidden>Pause animations</button>
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sources = [...document.querySelectorAll<HTMLSourceElement>('source[data-motion-src]')];
+  const controls = [...document.querySelectorAll<HTMLButtonElement>('button[data-motion-control]')];
+  let paused = false;
+
+  function renderMotionState() {
+    const still = paused || preference.matches;
+    for (const source of sources) {
+      const animation = source.dataset.motionSrc;
+      if (still) source.removeAttribute('srcset');
+      else if (animation) source.srcset = animation;
+    }
+    for (const control of controls) {
+      control.hidden = preference.matches || sources.length === 0;
+      control.textContent = paused ? 'Play animations' : 'Pause animations';
+    }
+  }
+
+  for (const control of controls) {
+    control.addEventListener('click', () => {
+      paused = !paused;
+      renderMotionState();
+    });
+  }
+  preference.addEventListener('change', renderMotionState);
+  renderMotionState();
+</script>

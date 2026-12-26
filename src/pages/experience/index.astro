@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import InstitutionEntry from '../../components/InstitutionEntry.astro';
+import RecognitionGallery from '../../components/RecognitionGallery.astro';
+import { roles } from '../../data/profile';
+import { recognition } from '../../data/recognition';
+const highlights = recognition.filter(entry => ['01', '03', '06'].includes(entry.id));
+---
+<Site title="Work experience" section="Work experience" description="Engineering experience and research roles of Md. Jawadul Karim.">
+  <div class="shell page-lead"><h1>Work experience</h1></div>
+  <section class="shell content-section" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="sr-only">Work and research roles</h2>
+    {roles.map(entry => <InstitutionEntry entry={entry} />)}
+  </section>
+  <section class="shell content-section" id="recognition" aria-labelledby="recognition-title">
+    <div class="section-heading"><h2 id="recognition-title">Recognition</h2><a class="text-link" href="/recognition/">Awards and certificates →</a></div>
+    <p class="mb-5">I mentored undergraduate teams and guided innovation projects that received national and international recognition.</p>
+    <RecognitionGallery entries={highlights} />
+  </section>
+</Site>

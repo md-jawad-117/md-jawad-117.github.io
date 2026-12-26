@@ -1,0 +1,29 @@
+---
+interface Props {
+  label: string;
+  table: { columns: string[]; rows: { text: string; span: number }[][] };
+}
+const { label, table } = Astro.props;
+const groups = table.rows.reduce<{ title?: string; rows: typeof table.rows }[]>((groups, row) => {
+  if (row.length === 1 && row[0].span === table.columns.length) {
+    groups.push({ title: row[0].text, rows: [] });
+  } else {
+    groups.at(-1)?.rows.push(row);
+  }
+  return groups;
+}, [{ rows: [] }]);
+---
+<div class="grade-table-scroll" role="region" aria-label={label} tabindex="0">
+  <table class="grade-table">
+    <thead><tr>{table.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+    {groups.filter(group => group.rows.length > 0).map(group => (
+      <tbody>
+        {group.title && <tr class="grade-group"><th scope="rowgroup" colspan={table.columns.length}>{group.title}</th></tr>}
+        {group.rows.map(row => <tr>{row.map((cell,index) => index === 0 && cell.span > 1
+          ? <th scope="row" colspan={cell.span}>{cell.text}</th>
+          : <td colspan={cell.span > 1 ? cell.span : undefined}>{cell.text}</td>
+        )}</tr>)}
+      </tbody>
+    ))}
+  </table>
+</div>

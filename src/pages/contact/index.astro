@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import { email, profiles } from '../../data/profile';
+---
+<Site title="Contact" section="Contact" description="Contact Md. Jawadul Karim for research collaboration or engineering opportunities.">
+  <div class="shell page-lead"><h1>Contact</h1><p>Get in touch about robotics and computer vision research, collaboration, or engineering opportunities.</p></div>
+  <section class="shell content-section contact-grid" aria-label="Contact information">
+    <div class="contact-card"><h2>Email</h2><a class="text-link" href={`mailto:${email}`}>{email} ↗</a></div>
+    <div class="contact-card"><h2>Profiles</h2><ul>{Object.entries(profiles).map(([label,href]) => <li><a class="text-link" href={href}>{label} ↗</a></li>)}</ul></div>
+  </section>
+</Site>

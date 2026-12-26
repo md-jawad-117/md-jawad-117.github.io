@@ -1,0 +1,16 @@
+---
+import ProjectMedia from './ProjectMedia.astro';
+interface Props {
+  project: { title: string; slug: string; category: string; summary: string; image: string | null; animation?: string | null };
+}
+const { project } = Astro.props;
+---
+<article class="project-card" data-category={project.category}>
+  {project.image && <a href={`/projects/${project.slug}/`} class="project-image" tabindex="-1" aria-hidden="true"><ProjectMedia image={project.image} animation={project.animation} /></a>}
+  <div class="project-copy">
+    <p class="eyebrow">{project.category}</p>
+    <h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
+    <p>{project.summary}</p>
+    <a class="text-link" href={`/projects/${project.slug}/`} aria-label={`View project: ${project.title}`}>View project <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

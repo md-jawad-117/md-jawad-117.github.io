@@ -1,0 +1,15 @@
+---
+interface Props {
+  entries: { id: string; title: string; detail: string }[];
+}
+const { entries } = Astro.props;
+---
+<div class="recognition-grid">
+  {entries.map(entry => {
+    const image = `/media/recognition/recognition-${entry.id}.webp`;
+    return <figure class="recognition-card">
+      <a href={image} aria-label={`View full certificate: ${entry.title}`}><img src={image} alt="" loading="lazy" decoding="async" /></a>
+      <figcaption><h3>{entry.title}</h3><p>{entry.detail}</p></figcaption>
+    </figure>;
+  })}
+</div>

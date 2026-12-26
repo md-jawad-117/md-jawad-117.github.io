@@ -1,0 +1,1019 @@
+{
+  "masters": {
+    "columns": [
+      "Course ID",
+      "Course Title",
+      "Semester",
+      "Grade",
+      "Grade Points"
+    ],
+    "rows": [
+      [
+        {
+          "text": "CSE751",
+          "span": 1
+        },
+        {
+          "text": "Advanced Artificial Intelligence",
+          "span": 1
+        },
+        {
+          "text": "Summer 2025",
+          "span": 1
+        },
+        {
+          "text": "B+",
+          "span": 1
+        },
+        {
+          "text": "3.30",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "CSE707",
+          "span": 1
+        },
+        {
+          "text": "Distributed Computing Systems",
+          "span": 1
+        },
+        {
+          "text": "Fall 2025",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "CSE754",
+          "span": 1
+        },
+        {
+          "text": "Deep Learning for Computer Vision",
+          "span": 1
+        },
+        {
+          "text": "Fall 2025",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.70",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "CSE756",
+          "span": 1
+        },
+        {
+          "text": "Probabilistic Graphical Models",
+          "span": 1
+        },
+        {
+          "text": "Spring 2026",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "CSE791",
+          "span": 1
+        },
+        {
+          "text": "Research Methodology and Seminar",
+          "span": 1
+        },
+        {
+          "text": "Spring 2026",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "CSE706",
+          "span": 1
+        },
+        {
+          "text": "Advanced Parallel Algorithms",
+          "span": 1
+        },
+        {
+          "text": "Summer 2026",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "CSE700",
+          "span": 1
+        },
+        {
+          "text": "Thesis",
+          "span": 1
+        },
+        {
+          "text": "Summer-Fall 2026",
+          "span": 1
+        },
+        {
+          "text": "-",
+          "span": 1
+        },
+        {
+          "text": "Defence January 2026",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "Overall CGPA",
+          "span": 4
+        },
+        {
+          "text": "3.83",
+          "span": 1
+        }
+      ]
+    ]
+  },
+  "bachelors": {
+    "columns": [
+      "Course ID",
+      "Course Title",
+      "Grade",
+      "Grade Points"
+    ],
+    "rows": [
+      [
+        {
+          "text": "1st Year",
+          "span": 4
+        }
+      ],
+      [
+        {
+          "text": "ECE 1200",
+          "span": 1
+        },
+        {
+          "text": "Electrical Shop Practice",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 1203",
+          "span": 1
+        },
+        {
+          "text": "Object Oriented Programming",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 1205",
+          "span": 1
+        },
+        {
+          "text": "Analog Electronic Circuits-I",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "2nd Year",
+          "span": 4
+        }
+      ],
+      [
+        {
+          "text": "ECE 2103",
+          "span": 1
+        },
+        {
+          "text": "Data Structure & Algorithms",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 2107",
+          "span": 1
+        },
+        {
+          "text": "Electrical Machines-I",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 2111",
+          "span": 1
+        },
+        {
+          "text": "Digital Techniques",
+          "span": 1
+        },
+        {
+          "text": "B+",
+          "span": 1
+        },
+        {
+          "text": "3.25",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 2205",
+          "span": 1
+        },
+        {
+          "text": "Analog Electronic Circuits-II",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 2213",
+          "span": 1
+        },
+        {
+          "text": "Numerical Methods",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 2215",
+          "span": 1
+        },
+        {
+          "text": "Data Base Systems",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "3rd Year",
+          "span": 4
+        }
+      ],
+      [
+        {
+          "text": "ECE 3107",
+          "span": 1
+        },
+        {
+          "text": "Electrical Machines-II",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3111",
+          "span": 1
+        },
+        {
+          "text": "Microprocessors & Assembly Language",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3117",
+          "span": 1
+        },
+        {
+          "text": "Software Engineering & Information System Design",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3119",
+          "span": 1
+        },
+        {
+          "text": "Computer Architecture and Design",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3205",
+          "span": 1
+        },
+        {
+          "text": "Industrial Electronics",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3207",
+          "span": 1
+        },
+        {
+          "text": "Communication Engineering",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3211",
+          "span": 1
+        },
+        {
+          "text": "Peripheral and Interfacings",
+          "span": 1
+        },
+        {
+          "text": "B",
+          "span": 1
+        },
+        {
+          "text": "3.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3219",
+          "span": 1
+        },
+        {
+          "text": "Computer Aided Instrumentations",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 3221",
+          "span": 1
+        },
+        {
+          "text": "Operating System",
+          "span": 1
+        },
+        {
+          "text": "B-",
+          "span": 1
+        },
+        {
+          "text": "2.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "4th Year",
+          "span": 4
+        }
+      ],
+      [
+        {
+          "text": "ECE 4121",
+          "span": 1
+        },
+        {
+          "text": "Electromagnetic Fields & Waves",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4123",
+          "span": 1
+        },
+        {
+          "text": "Digital Signal Processing",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4127",
+          "span": 1
+        },
+        {
+          "text": "Computer Networks",
+          "span": 1
+        },
+        {
+          "text": "B",
+          "span": 1
+        },
+        {
+          "text": "3.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4211",
+          "span": 1
+        },
+        {
+          "text": "VLSI Design",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4217",
+          "span": 1
+        },
+        {
+          "text": "Control Systems",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4223",
+          "span": 1
+        },
+        {
+          "text": "Digital Image Processing",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4245",
+          "span": 1
+        },
+        {
+          "text": "Neural Networks & Fuzzy Systems",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "ECE 4000",
+          "span": 1
+        },
+        {
+          "text": "Thesis / Project",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ]
+    ]
+  },
+  "mastersScale": {
+    "columns": [
+      "Marks (%)",
+      "Grade",
+      "GP"
+    ],
+    "rows": [
+      [
+        {
+          "text": "97 - 100",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.0",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "90 - <97",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "4.0",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "85 - <90",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.7",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "80 - <85",
+          "span": 1
+        },
+        {
+          "text": "B+",
+          "span": 1
+        },
+        {
+          "text": "3.3",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "75 - <80",
+          "span": 1
+        },
+        {
+          "text": "B",
+          "span": 1
+        },
+        {
+          "text": "3.0",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "70 - <75",
+          "span": 1
+        },
+        {
+          "text": "B-",
+          "span": 1
+        },
+        {
+          "text": "2.7",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "65 - <70",
+          "span": 1
+        },
+        {
+          "text": "C+",
+          "span": 1
+        },
+        {
+          "text": "2.3",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "60 - <65",
+          "span": 1
+        },
+        {
+          "text": "C",
+          "span": 1
+        },
+        {
+          "text": "2.0",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "57 - <60",
+          "span": 1
+        },
+        {
+          "text": "C-",
+          "span": 1
+        },
+        {
+          "text": "1.7",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "55 - <57",
+          "span": 1
+        },
+        {
+          "text": "D+",
+          "span": 1
+        },
+        {
+          "text": "1.3",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "52 - <55",
+          "span": 1
+        },
+        {
+          "text": "D",
+          "span": 1
+        },
+        {
+          "text": "1.0",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "50 - <52",
+          "span": 1
+        },
+        {
+          "text": "D-",
+          "span": 1
+        },
+        {
+          "text": "0.7",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "<50",
+          "span": 1
+        },
+        {
+          "text": "F",
+          "span": 1
+        },
+        {
+          "text": "0.0",
+          "span": 1
+        }
+      ]
+    ]
+  },
+  "bachelorsScale": {
+    "columns": [
+      "Marks (%)",
+      "Grade",
+      "GP"
+    ],
+    "rows": [
+      [
+        {
+          "text": "80 and above",
+          "span": 1
+        },
+        {
+          "text": "A+",
+          "span": 1
+        },
+        {
+          "text": "4.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "75 - <80",
+          "span": 1
+        },
+        {
+          "text": "A",
+          "span": 1
+        },
+        {
+          "text": "3.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "70 - <75",
+          "span": 1
+        },
+        {
+          "text": "A-",
+          "span": 1
+        },
+        {
+          "text": "3.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "65 - <70",
+          "span": 1
+        },
+        {
+          "text": "B+",
+          "span": 1
+        },
+        {
+          "text": "3.25",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "60 - <65",
+          "span": 1
+        },
+        {
+          "text": "B",
+          "span": 1
+        },
+        {
+          "text": "3.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "55 - <60",
+          "span": 1
+        },
+        {
+          "text": "B-",
+          "span": 1
+        },
+        {
+          "text": "2.75",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "50 - <55",
+          "span": 1
+        },
+        {
+          "text": "C+",
+          "span": 1
+        },
+        {
+          "text": "2.50",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "45 - <50",
+          "span": 1
+        },
+        {
+          "text": "C",
+          "span": 1
+        },
+        {
+          "text": "2.25",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "40 - <45",
+          "span": 1
+        },
+        {
+          "text": "D",
+          "span": 1
+        },
+        {
+          "text": "2.00",
+          "span": 1
+        }
+      ],
+      [
+        {
+          "text": "<40",
+          "span": 1
+        },
+        {
+          "text": "F",
+          "span": 1
+        },
+        {
+          "text": "0.00",
+          "span": 1
+        }
+      ]
+    ]
+  }
+}

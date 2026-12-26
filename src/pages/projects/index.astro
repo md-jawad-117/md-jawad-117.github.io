@@ -1,0 +1,37 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectMotion from '../../components/ProjectMotion.astro';
+import projects from '../../data/projects.json';
+const categories = ['All', 'Robotics', 'Computer Vision', 'Applied AI'];
+---
+<Site title="Projects" section="Projects" description="Robotics, computer vision, and applied AI projects by Md. Jawadul Karim.">
+  <div class="shell page-lead"><h1>Projects</h1><p>Robotics simulations, perception systems, and prototypes for deployment on edge hardware.</p></div>
+  <section class="shell content-section" aria-label="Project archive">
+    <div id="project-filters" class="filter-bar" hidden>
+      <div role="group" aria-label="Filter by project category">{categories.map(category => <button type="button" data-filter={category} aria-pressed={category === 'All'}>{category}</button>)}</div>
+      <div class="project-tools"><p id="project-count" role="status">{projects.length} projects</p><ProjectMotion /></div>
+    </div>
+    <div class="project-grid" id="project-list">{projects.map(project => <ProjectCard project={project} />)}</div>
+  </section>
+</Site>
+<script>
+  const filters = document.querySelector<HTMLElement>('#project-filters');
+  const count = document.querySelector('#project-count');
+  const cards = [...document.querySelectorAll<HTMLElement>('#project-list [data-category]')];
+
+  if (filters && count) {
+    filters.hidden = false;
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      let visible = 0;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach(card => {
+        card.hidden = category !== 'All' && card.dataset.category !== category;
+        if (!card.hidden) visible += 1;
+      });
+      count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+    }));
+  }
+</script>

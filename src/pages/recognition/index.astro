@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import RecognitionGallery from '../../components/RecognitionGallery.astro';
+import { recognition } from '../../data/recognition';
+---
+<Site title="Awards and certificates" section="Work experience" description="Awards, competition recognition, and course certificates of Md. Jawadul Karim.">
+  <div class="shell page-lead">
+    <a class="text-link back-link" href="/experience/#recognition">← Work experience</a>
+    <h1>Awards and certificates</h1>
+  </div>
+  <section class="shell content-section" aria-labelledby="awards"><div class="section-heading"><h2 id="awards">Awards and competition recognition</h2></div><RecognitionGallery entries={recognition.slice(0,9)} /></section>
+  <section class="shell content-section" aria-labelledby="certificates"><div class="section-heading"><h2 id="certificates">Course certificates</h2></div><RecognitionGallery entries={recognition.slice(9)} /></section>
+</Site>

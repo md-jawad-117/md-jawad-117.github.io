@@ -1,0 +1,32 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectMotion from '../components/ProjectMotion.astro';
+import projects from '../data/projects.json';
+import { name, papers, profiles } from '../data/profile';
+const featured = ['closed-loop-pick-and-place','vlm-hallucination-check','navidrone'].flatMap(slug => projects.filter(project => project.slug === slug));
+---
+<Site description="Md. Jawadul Karim’s portfolio in electrical and computer engineering, computer vision, applied AI, and robotics.">
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Md. Jawadul<br />Karim</h1>
+      <p class="intro">My work spans computer vision, applied machine learning, embedded systems, and robotics. I’m interested in how models can run efficiently on edge devices and how perception can help robots navigate and interact with their surroundings.</p>
+      <p class="hero-background">I earned a BSc in Electrical and Computer Engineering from RUET and began MSc studies in Computer Science and Engineering at BRAC University.</p>
+      <div class="actions"><a class="button primary" href="/education/">Academic history <span aria-hidden="true">→</span></a><a class="button secondary" href="/projects/">View projects <span aria-hidden="true">→</span></a></div>
+      <div class="profile-links"><a href={profiles.GitHub}>GitHub ↗</a><a href={profiles['Google Scholar']}>Google Scholar ↗</a><a href={profiles.ORCID}>ORCID ↗</a></div>
+    </div>
+    <figure class="hero-portrait"><img src="/media/portrait-01.webp" alt={`Portrait of ${name}`} width="779" height="678" fetchpriority="high" /></figure>
+  </section>
+  <section class="research-band">
+    <div class="shell section-pad">
+      <div class="section-heading"><h2>Publications</h2><a class="text-link" href="/research/">Research and thesis <span aria-hidden="true">→</span></a></div>
+      <div class="paper-list home-papers">
+        {papers.map(paper => <article><p class="eyebrow">{paper.venue} · {paper.year}</p><h3><a href={paper.url}>{paper.title} <span aria-hidden="true">↗</span></a></h3></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="shell section-pad">
+    <div class="section-heading"><h2>Engineering projects</h2><div class="project-tools"><ProjectMotion /><a class="text-link" href="/projects/">Project archive <span aria-hidden="true">↗</span></a></div></div>
+    <div class="project-grid">{featured.map(project => <ProjectCard project={project} />)}</div>
+  </section>
+</Site>

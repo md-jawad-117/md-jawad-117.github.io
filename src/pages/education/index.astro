@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import InstitutionEntry from '../../components/InstitutionEntry.astro';
+import { education } from '../../data/profile';
+---
+<Site title="Academic history" section="Academic history" description="Academic history and individual grades links for Md. Jawadul Karim.">
+  <div class="shell page-lead"><h1>Academic history</h1></div>
+  <section class="shell content-section" aria-labelledby="education-heading">
+    <h2 id="education-heading" class="sr-only">Education</h2>
+    {education.map(entry => <InstitutionEntry entry={entry} />)}
+  </section>
+</Site>
