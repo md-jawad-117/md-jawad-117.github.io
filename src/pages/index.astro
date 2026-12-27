@@ -1,9 +1,10 @@
 ---
+import Portrait from '../components/Portrait.astro';
 import Site from '../layouts/Site.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectMotion from '../components/ProjectMotion.astro';
 import projects from '../data/projects.json';
-import { name, papers, profiles } from '../data/profile';
+import { papers, profiles } from '../data/profile';
 const featured = ['closed-loop-pick-and-place','vlm-hallucination-check','navidrone'].flatMap(slug => projects.filter(project => project.slug === slug));
 ---
 <Site description="Md. Jawadul Karim’s portfolio in electrical and computer engineering, computer vision, applied AI, and robotics.">
@@ -15,7 +16,7 @@ const featured = ['closed-loop-pick-and-place','vlm-hallucination-check','navidr
       <div class="actions"><a class="button primary" href="/education/">Academic history <span aria-hidden="true">→</span></a><a class="button secondary" href="/projects/">View projects <span aria-hidden="true">→</span></a></div>
       <div class="profile-links"><a href={profiles.GitHub}>GitHub ↗</a><a href={profiles['Google Scholar']}>Google Scholar ↗</a><a href={profiles.ORCID}>ORCID ↗</a></div>
     </div>
-    <figure class="hero-portrait"><img src="/media/portrait-01.webp" alt={`Portrait of ${name}`} width="779" height="678" fetchpriority="high" /></figure>
+    <Portrait />
   </section>
   <section class="research-band">
     <div class="shell section-pad">

@@ -7,6 +7,7 @@
 
   function renderMotionState() {
     const still = paused || preference.matches;
+    document.dispatchEvent(new CustomEvent("portfolio-motion", { detail: still }));
     for (const source of sources) {
       const animation = source.dataset.motionSrc;
       if (still) source.removeAttribute('srcset');

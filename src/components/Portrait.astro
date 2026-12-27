@@ -1,0 +1,47 @@
+---
+import { name } from '../data/profile';
+// Closed quadratic curves keep the contour continuous across each loop.
+function contour(i:number, phase:number) {
+  const points=Array.from({length:48},(_,k)=>{
+    const a=k*Math.PI/24;
+    const r=210+i*3.65+(7+i*.88)*Math.sin(3*a+phase+i*.067)
+      +(5+i*.32)*Math.cos(5*a-phase+i*.08);
+    return [r*Math.cos(a), r*Math.sin(a)];
+  });
+  const mid=(a:number[],b:number[])=>a.map((n,j)=>((n+b[j])/2).toFixed(1)).join(' ');
+  return 'M'+mid(points[47],points[0])+points.map((p,k)=>
+    'Q'+p.map(n=>n.toFixed(1)).join(' ')+' '+mid(p,points[(k+1)%48])).join('')+'Z';
+}
+---
+<figure class="portrait">
+  <svg viewBox="-340 -340 680 680" fill="none" aria-hidden="true">
+    {Array.from({length:24},(_,i)=><path d={contour(i,0)} stroke="var(--green)" opacity={.55-i*.014} stroke-width=".94" />)}
+  </svg>
+  <div class="photo"><img src="/media/portrait-01.webp" width="779" height="678" alt={`Portrait of ${name}`} fetchpriority="high"/></div>
+</figure>
+<style>
+  figure { position:relative; width:min(100%, 36rem); aspect-ratio:1; display:grid; place-items:center; justify-self:center }
+  svg { position:absolute; width:110%; max-width:none; overflow:visible; transition:translate .7s ease-out }
+  .photo { position:relative; width:62%; aspect-ratio:1; border-radius:50%; overflow:hidden; background:var(--paper); outline:6px solid var(--paper) }
+  img { position:absolute; height:auto; width:114.9%; max-width:none; bottom:0; left:-7.45%; clip-path:ellipse(46.8% 53.7% at 50% 57.4%) }
+  .photo::before { content:""; position:absolute; inset:0; background:url('/media/portrait-01.webp') 21% 47% / 30000% auto }
+  @media(prefers-reduced-motion:no-preference) {
+    path { transform-origin:0 0; animation:drift 24s linear infinite }
+    @keyframes drift { 0% { transform:rotate(0deg) scale(1) } 25% { transform:rotate(90deg) scale(1.05,.96) } 50% { transform:rotate(180deg) scale(1) } 75% { transform:rotate(270deg) scale(.96,1.05) } 100% { transform:rotate(360deg) scale(1) } }
+  }
+  @media(max-width:760px){ figure { grid-row:1; width:min(72vw,19rem) } }
+</style>
+<style is:global>
+.portrait canvas{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;outline:6px solid var(--paper);opacity:0}
+.portrait .deck{position:absolute;bottom:0;display:flex;align-items:center;gap:3px;background:var(--paper);border:1px solid #c6cec0;border-radius:32px;padding:2px 8px}
+.portrait .deck button{border:none;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center;width:29px;height:32px;color:#182b24}
+.portrait .deck button+button:before{content:'';width:19px;height:4px;border-radius:8px;background:#ced7ca}
+.portrait .deck button[aria-current=true]:before{background:#34523b}
+.portrait .deck button:hover{background:#e9ede2;border-radius:20px}
+@media(max-width:760px){.portrait .deck{bottom:-10px}}
+@media(prefers-reduced-motion:reduce){.portrait .deck,.portrait canvas{display:none}}
+
+</style>
+<script>
+  import './heroMotion.js';
+</script>
