@@ -1,0 +1,105 @@
+---
+const figures = [
+  {
+    file: 'Msc_Picture1.png',
+    width: 1051,
+    height: 458,
+    alt: 'Four road scenes comparing RGB input, sparse ground-truth labels, teacher predictions, and student set1 predictions.',
+    caption: 'Semantic segmentation comparisons',
+  },
+  {
+    file: 'Msc_Picture2.png',
+    width: 1943,
+    height: 735,
+    alt: 'Prediction set sizes across four road scenes for the camera and LiDAR teacher and three student configurations.',
+    caption: 'Prediction set size comparisons',
+  },
+];
+---
+<div data-thesis-figures>
+  <div class="thesis-frames">
+    {figures.map(({ file, width, height, alt, caption }, index) => (
+      <figure data-thesis-frame data-active={index === 0} aria-hidden={index !== 0}>
+        <a href={`/media/thesis/${file}`} tabindex={index === 0 ? undefined : -1}
+          aria-label={`View full-size figure: ${caption}`}>
+          <img src={`/media/thesis/${file}`} {width} {height} {alt} decoding="async" />
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="figure-controls" data-thesis-controls hidden>
+    <button type="button" class="motion-button" data-next-figure>Next figure</button>
+    <button type="button" class="motion-button" data-pause-figures>Pause slideshow</button>
+  </div>
+</div>
+
+<style>
+  .thesis-frames { display: grid; }
+  figure {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: .45rem;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease;
+  }
+  figure[data-active="true"] { opacity: 1; pointer-events: auto; }
+  figure a { display: grid; place-items: center; min-width: 0; }
+  figure img { display: block; height: auto; background: #fff; }
+  figcaption { color: var(--muted); font-size: .85rem; }
+  .figure-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  @media (prefers-reduced-motion: reduce) {
+    figure { transition: none; }
+  }
+</style>
+
+<script>
+  for (const slideshow of document.querySelectorAll('[data-thesis-figures]')) {
+    const slides = [...slideshow.querySelectorAll<HTMLElement>('[data-thesis-frame]')];
+    const controls = slideshow.querySelector<HTMLElement>('[data-thesis-controls]')!;
+    const next = slideshow.querySelector<HTMLButtonElement>('[data-next-figure]')!;
+    const toggle = slideshow.querySelector<HTMLButtonElement>('[data-pause-figures]')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let paused = false;
+    let timer: number | undefined;
+
+    function advance() {
+      index = (index + 1) % slides.length;
+      slides.forEach((slide, position) => {
+        const active = position === index;
+        slide.dataset.active = String(active);
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.querySelector('a')!.tabIndex = active ? 0 : -1;
+      });
+    }
+
+    function schedule() {
+      window.clearInterval(timer);
+      toggle.hidden = reducedMotion.matches;
+      toggle.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+      if (!paused && !reducedMotion.matches && !document.hidden) {
+        timer = window.setInterval(() => {
+          if (!slides[index].contains(document.activeElement)) advance();
+        }, 7000);
+      }
+    }
+
+    next.addEventListener('click', () => {
+      paused = true;
+      advance();
+      schedule();
+    });
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      schedule();
+    });
+    reducedMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    controls.hidden = false;
+    schedule();
+  }
+</script>

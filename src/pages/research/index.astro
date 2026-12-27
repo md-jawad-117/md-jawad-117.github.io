@@ -1,11 +1,12 @@
 ---
 import Site from '../../layouts/Site.astro';
+import ThesisFigures from '../../components/ThesisFigures.astro';
 import { thesis, papers, profiles } from '../../data/profile';
 ---
 <Site title="Research" section="Research" description="MSc thesis and publications by Md. Jawadul Karim.">
   <div class="shell page-lead"><h1>Research</h1><p>Uncertainty-aware perception, efficient computer vision, and robotic systems that put perception to work.</p></div>
   <section class="shell content-section" aria-labelledby="thesis-title">
-    <div class="thesis-card"><div><p class="eyebrow">MSc thesis · BRAC University</p><h2 id="thesis-title">{thesis.title}</h2><p>{thesis.description}</p></div><img src="/media/paper-01.webp" alt="Figure from the camera-only scene segmentation thesis project" loading="lazy" decoding="async" /></div>
+    <div class="thesis-card"><div><p class="eyebrow">MSc thesis · BRAC University</p><h2 id="thesis-title">{thesis.title}</h2><p>{thesis.description}</p></div><ThesisFigures /></div>
   </section>
   <section class="shell content-section" aria-labelledby="publications">
     <div class="section-heading"><h2 id="publications">Publications</h2><a class="text-link" href={profiles['Google Scholar']}>Google Scholar ↗</a></div>
