@@ -81,6 +81,7 @@ h2 { font-family: var(--serif); font-size: clamp(2.05rem, 3.8vw, 3.25rem); line-
 .project-lead .eyebrow { margin-bottom: .6rem; }
 .back-link { margin-bottom: 1rem; }
 .detail-grid h2 { margin-bottom: .8rem; }
+.detail-grid > div > p { text-align: justify; hyphens: auto; }
 .detail-grid .button { margin-top: 1rem; }
 .detail-grid figcaption { margin-top: .5rem; color: var(--muted); font-size: .82rem; }
 .filter-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-top: 1px solid var(--line); padding-block: 1rem; margin-bottom: .5rem; }
