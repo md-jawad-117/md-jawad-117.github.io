@@ -1,5 +1,28 @@
 [
   {
+    "title": "Gale Crater Space Rover Simulator",
+    "slug": "gale-mine-rover-simulator",
+    "subtitle": "Rover mobility testing and LiDAR mapping in MuJoCo",
+    "category": "Robotics",
+    "summary": "A MuJoCo testbed for comparing Mars rover designs, testing mobility, and mapping a fictional tunnel network with simulated LiDAR.",
+    "description": "This work-in-progress simulator brings rover design, mobility testing, and onboard perception into one MuJoCo testbed. Rovers can traverse a HiRISE-derived model of Gale Crater or run controlled trials on firm ground, sand, and slopes to compare how changes in wheels and suspension affect slip, sinkage, and wheel loading.\n\nThe descent experiment tests four simulated cold-gas thrusters for pitch and roll control. The controller fires the nozzles on the low side to counter a tumble. In matched 16-second runs with stability assistance enabled in both, peak chassis tilt was 73.8° with cold gas and 178.5° without it.\n\nIn a fictional tunnel network, the rover uses simulated LiDAR and motion measurements to estimate its path and build a 3D point cloud. Scan matching and loop closures help refine the map, which can support a return-to-start drive or comparison with a repeat survey.",
+    "technologies": [
+      "Python",
+      "MuJoCo",
+      "MJCF",
+      "NumPy",
+      "SciPy",
+      "LiDAR SLAM",
+      "OpenGL"
+    ],
+    "repo": "https://github.com/md-jawad-117/Gale_Mine_Rover_Simulator",
+    "wideDemo": true,
+    "image": "media/gale-descent.webp",
+    "animation": "media/animations/gale-descent.gif",
+    "demoCaption": "Synchronized Gale Crater descent with cold-gas thrusters enabled on the left and disabled on the right. Stability assistance is enabled in both runs.",
+    "demoAlt": "Side-by-side replay of two simulated Survey rovers descending a steep slope on Mars. Overlays compare chassis tilt, speed, and thruster force."
+  },
+  {
     "title": "PhysGrasp",
     "slug": "physgrasp",
     "subtitle": "Noise-Aware Grasp Force Selection and Recovery in MuJoCo",
@@ -20,6 +43,7 @@
     "category": "Robotics",
     "summary": "A MuJoCo simulation of a swarm of underwater robots inspecting fish-farm net pens.",
     "description": "A MuJoCo simulation of a swarm of underwater robots inspecting fish-farm net pens. Underwater, robots can only talk through sound, which is slow and unreliable, so there is no central controller: each robot decides for itself where to go next, based on whatever messages it has managed to hear. The robots claim inspection points through a consensus auction, plan ahead, predict what their teammates are likely to do, avoid collisions and take over the work of robots that fail. I compared this against a central planner and a team with no communication, under message loss, limited range, water currents and robot failures. A live 3D viewer shows the thruster-driven robots in a pool, with each message marked as heard or lost. Faster recovery after robot failures remains the main area for improvement.",
+    "technologies": ["Python", "MuJoCo", "NumPy", "SciPy", "Decentralized task allocation"],
     "repo": "https://github.com/md-jawad-117/Acoustic-Swarm-Inspection",
     "image": "media/robotics-01.webp",
     "animation": "media/animations/robotics-01.gif"
@@ -31,6 +55,7 @@
     "category": "Robotics",
     "summary": "A MuJoCo simulation of a rail-guided greenhouse harvester: a Kinova Gen3 arm on a cart that drives between tabletop strawberry rows.",
     "description": "A MuJoCo simulation of a rail-guided greenhouse harvester: a Kinova Gen3 arm on a cart that drives between tabletop strawberry rows. The robot finds ripe fruit with its own cameras using colour and depth segmentation, then re-checks each target with its wrist camera. It grips each fruit with soft fin-ray fingers at a 1 N force limit, cuts the stem with a sliding knife, and places the fruit in crates that are swapped at the end of the rows. Every pick is measured for grip force, bruising, missed cuts and cycle time. Over a full mission of 927 ripe fruit, the camera-based robot harvested 88% (only 4 points below a robot given the true fruit positions). It bruised 1.2% of the fruit it picked, picked no unripe fruit, and averaged 8.8 s per fruit.",
+    "technologies": ["Python", "MuJoCo", "Kinova Gen3", "NumPy", "SciPy", "RGB-D segmentation"],
     "repo": "https://github.com/md-jawad-117/Strawberry-Harvest-Sim",
     "image": "media/robotics-02.webp",
     "animation": "media/animations/robotics-02.gif"
@@ -42,6 +67,7 @@
     "category": "Robotics",
     "summary": "A MuJoCo simulation where three Franka Panda arms fill customer orders, coordinated by a planning agent over an unreliable network.",
     "description": "A MuJoCo simulation where three Franka Panda arms fill customer orders, coordinated by a planning agent over an unreliable network. Under lost messages, crashes, and network partitions, a standard retry-and-timeout stack ships orders twice and lets arms collide. This project builds a fault-tolerant runtime that adapts distributed-systems ideas to physical actions: fencing tokens, robot-side leases, camera-based reconciliation, and collision-free airspace reservations. Across 900 fault-injection runs, the baseline was unsafe in 31% of runs, while this runtime had zero duplicates and zero collisions, and it finished faster.",
+    "technologies": ["Python", "MuJoCo", "Franka Panda", "NumPy", "Matplotlib", "OpenCV"],
     "repo": "https://github.com/md-jawad-117/Reliable_Agent_Fleet",
     "image": "media/robotics-03.webp",
     "animation": "media/animations/robotics-03.gif"
@@ -53,6 +79,7 @@
     "category": "Robotics",
     "summary": "A MuJoCo simulation where a 7-DoF Franka Panda arm picks up a small capsule and places it fully inside a fixture, guided only by its cameras.",
     "description": "A MuJoCo simulation where a 7-DoF Franka Panda arm picks up a small capsule and places it fully inside a fixture, guided only by its cameras. Two RGB-D cameras, on the wrist and overhead, feed learned U-Net models that segment the objects, and depth turns the masks into 3D poses. The controller never reads simulator state. The core question is whether the robot can notice and recover when the world is disturbed by arm pushes, capsule nudges, or fixture moves. In the hardest case, the fixture moves right after release and jams the capsule against a wall. The robot then plans a centering push from a clear camera view, confirms alarms with two agreeing detections, and ignores detections seen through its own hand. After every placement, it re-checks the settled scene to verify success.",
+    "technologies": ["Python", "MuJoCo", "Franka Panda", "PyTorch", "U-Net", "OpenCV", "RGB-D cameras"],
     "repo": "https://github.com/md-jawad-117/Franka_Panda-Closed-Loop_Pick-and-Place",
     "image": "media/robotics-04.webp",
     "animation": "media/animations/robotics-04.gif"
@@ -64,6 +91,7 @@
     "category": "Robotics",
     "summary": "A 3D underwater vehicle simulation built with ROS 2 and Gazebo, where a tilt-rotor AUV controls 5 of 6 degrees of freedom using only 4 propellers instead of the usual eight.",
     "description": "A 3D underwater vehicle simulation built with ROS 2 and Gazebo, where a tilt-rotor AUV controls 5 of 6 degrees of freedom using only 4 propellers instead of the usual eight. Each thruster sits on a nacelle that tilts about the body Y-axis, and a thrust allocator solves Fossen's extended-thrust formulation, converting a desired 5-DOF wrench into 4 thrusts and 4 nacelle angles by solving the linear Cartesian components and recovering thrust and tilt angle from them. The vehicle is neutrally buoyant, so hovering costs no power and depth-holding falls out of the physics for free. A 3D potential-field controller drives autonomous navigation: attraction toward waypoints, repulsion from known pillars, and soft pushback from the floor, surface, and walls, with a tangential vortex term to break head-on deadlocks. A telemetry recorder logs every dive to CSV, which is turned into a self-contained, dependency-free 3D HTML dive map: an orbitable replay of the flown path colored by depth, numbered waypoints, and linked timelines for diagnosing behavior from data instead of guesswork.",
+    "technologies": ["ROS 2", "Gazebo", "Vectored thrust allocation", "Potential-field navigation"],
     "repo": "https://github.com/md-jawad-117/Deep-Pivot-Sub",
     "image": "media/robotics-05.webp",
     "animation": "media/animations/robotics-05.gif"
@@ -75,6 +103,7 @@
     "category": "Robotics",
     "summary": "A modular indoor mobile robot designed for autonomous service and object-handling tasks in office environments.",
     "description": "A modular indoor mobile robot designed for autonomous service and object-handling tasks in office environments. The 3D-designed platform features a four-wheel mecanum drive for omnidirectional movement, a multi-level chassis for onboard electronics and power distribution, and an integrated storage compartment with multiple drawers for organizing and transporting small items. A front-mounted robotic arm is incorporated for floor-level object pickup, while the upper structure is designed to accommodate an additional manipulator for interacting with elevator buttons and other elevated controls. The proposed sensing and computing architecture combines an RGB-D depth camera, a Jetson Orin Nano, and ESP32-based motor control to support indoor mapping, localization, obstacle avoidance, and manipulation. Its modular construction uses detachable structural pillars, mounting brackets, and interchangeable components to facilitate prototyping and maintenance. Potential applications include autonomous item delivery, workspace assistance, lightweight waste collection, and indoor service robotics. The current work presents the mechanical design and system integration concept, providing a foundation for subsequent hardware implementation and autonomous operation.",
+    "technologies": ["Mecanum drive", "RGB-D camera", "Jetson Orin Nano", "ESP32"],
     "repo": null,
     "image": "media/robotics-06.webp",
     "animation": "media/animations/robotics-06.gif"
@@ -86,6 +115,7 @@
     "category": "Robotics",
     "summary": "A semi-autonomous wall-inspection prototype built with Python and AirSim.",
     "description": "A semi-autonomous wall-inspection prototype built with Python and AirSim. Workers select walls, and the drone follows a coverage route, checks obstacles, captures inspection images, and returns to land. A lightweight YOLO26n-seg model detects cracks, rust, and spalling, while wall-coordinate tracking links repeated observations to reduce duplicate findings. A digital twin stores inspection history, compares observed defect changes, and supports human review. Dataset generation and training code are included. Currently validated using synthetic data and simulator evidence.",
+    "technologies": ["Python", "AirSim", "YOLO26n-seg", "Coverage path planning", "Digital twin"],
     "repo": "https://github.com/md-jawad-117/Facade-Inspection",
     "image": "media/robotics-07.webp",
     "animation": "media/animations/robotics-07.gif"
@@ -97,6 +127,7 @@
     "category": "Robotics",
     "summary": "A 3D autonomous drone navigation simulation built with PyBullet, where a quadrotor explores a full house (loaded from any GLB 3D model, no code changes needed) entirely on its own.",
     "description": "A 3D autonomous drone navigation simulation built with PyBullet, where a quadrotor explores a full house (loaded from any GLB 3D model, no code changes needed) entirely on its own. An occupancy grid is built from the house's known geometry, rooms are auto-detected via a distance-transform \"roomiest point\" search, and A* plans routes between them with line-of-sight path simplification. Flight is driven by a proportional pursuit controller with reactive collision-avoidance braking and stuck/escape recovery, pausing for a 360-degree scan at every room. Running concurrently, an onboard RGB-D camera feeds a vision-based SLAM pipeline: ORB visual odometry with depth-based PnP pose estimation, keyframe selection, loop-closure detection, and pose-graph optimization (Huber-robust least-squares), building a drift-corrected 3D point-cloud map of the whole house.",
+    "technologies": ["PyBullet", "RGB-D cameras", "ORB visual odometry", "Pose-graph SLAM", "A*"],
     "repo": "https://github.com/md-jawad-117/NaviDrone_Autonomous_Indoor_Exploration",
     "image": "media/robotics-08.webp",
     "animation": "media/animations/robotics-08.gif"
@@ -108,6 +139,7 @@
     "category": "Robotics",
     "summary": "A coverage path planning framework comparing a flat depth-first baseline against a two-level hierarchical planner, a room-adjacency graph layered over per-room cell graphs, across seven floorplans.",
     "description": "A coverage path planning framework comparing a flat depth-first baseline against a two-level hierarchical planner, a room-adjacency graph layered over per-room cell graphs, across seven floorplans. Rooms are ordered using a nearest-neighbor heuristic, a minimum-spanning-tree algorithm with a provable 2-approximation guarantee, or a random-ordering control, then swept via boustrophedon or Chinese Postman routes guaranteeing full edge coverage. A factorial ablation and paired significance testing show the hierarchical approach cuts path length substantially, driven mainly by sweep pattern, while also surfacing a topology-dependent tradeoff on single-corridor floorplans.",
+    "technologies": ["Python", "Coverage path planning", "Minimum spanning trees", "Boustrophedon sweeps", "Chinese Postman routing"],
     "repo": "https://github.com/md-jawad-117/sweep-the-rooms",
     "image": "media/robotics-09.webp",
     "animation": "media/animations/robotics-09.gif"
@@ -119,6 +151,7 @@
     "category": "Robotics",
     "summary": "A 3D autonomous driving simulation built with ROS 2 and Gazebo, where an Ackermann-steered car laps a procedurally generated circuit that folds back on itself into corners barely wider than its own turning radius, dodging brick-sized obstacles scattered across the tarmac.",
     "description": "A 3D autonomous driving simulation built with ROS 2 and Gazebo, where an Ackermann-steered car laps a procedurally generated circuit that folds back on itself into corners barely wider than its own turning radius, dodging brick-sized obstacles scattered across the tarmac. A pure pursuit controller projects the car continuously onto the road's centreline polyline rather than snapping to the nearest waypoint, steers toward a speed-scaled lookahead point, brakes for bends measured over a preview window, and caps the lookahead to the corner radius so it can never aim across the inside of a turn. Obstacle avoidance runs on the same node: every LiDAR return is transformed into world coordinates and projected onto the road centreline instead of the car, so a brick's position stays fixed regardless of where the car currently sits, which is what stops the avoidance from feeding back on itself.",
+    "technologies": ["ROS 2", "Gazebo", "LiDAR", "Ackermann steering", "Pure pursuit"],
     "repo": "https://github.com/md-jawad-117/Twisted-Road-Runner",
     "image": "media/robotics-10.webp",
     "animation": "media/animations/robotics-10.gif"
@@ -130,6 +163,7 @@
     "category": "Robotics",
     "summary": "A 3D robotic manipulation simulation built with PyBullet, featuring a 7-DOF Kuka IIWA arm sorting objects from a conveyor belt into colour-coded bins.",
     "description": "A 3D robotic manipulation simulation built with PyBullet, featuring a 7-DOF Kuka IIWA arm sorting objects from a conveyor belt into colour-coded bins. Seven object types across three shape families are classified and routed entirely through programmatic control. The arm runs an 8-phase IK state machine (HOME → APPROACH → DESCEND → GRASP → LIFT → SWING → TOSS → DONE) using PyBullet's damped-least-squares solver with dual rest-pose biasing for natural pick and throw postures. Objects are released mid-swing at 55% arc completion and follow an analytically pre-computed parabolic trajectory to the bin. Post-run Matplotlib dashboards export phase-annotated joint trajectories and a 3D end-effector path coloured by control phase.",
+    "technologies": ["PyBullet", "KUKA IIWA", "Inverse kinematics", "Matplotlib"],
     "repo": "https://github.com/md-jawad-117/Kuka-IIWA-Pick-Sort-Simulation",
     "image": "media/robotics-11.webp",
     "animation": "media/animations/robotics-11.gif"
@@ -141,6 +175,7 @@
     "category": "Robotics",
     "summary": "This project features a wearable 3D-printed exoskeleton hand capable of recognizing and mimicking finger gestures using machine learning models.",
     "description": "This project features a wearable 3D-printed exoskeleton hand capable of recognizing and mimicking finger gestures using machine learning models. A Jetson Nano was used to run lightweight neural networks that process hand movement data and control servo actuation for real-time response. Designed for assistive robotics and rehabilitation purposes.",
+    "technologies": ["Jetson Nano", "3D printing", "Neural gesture recognition", "Servo actuation"],
     "repo": null,
     "image": "media/robotics-12.webp",
     "animation": null
@@ -152,6 +187,7 @@
     "category": "Robotics",
     "summary": "A custom-designed 3D-printed rover platform capable of navigating rugged outdoor terrain.",
     "description": "A custom-designed 3D-printed rover platform capable of navigating rugged outdoor terrain. This project implemented socket-based wireless communication for real-time command and telemetry over local networks. The rover was built with modular components and features integrated camera support and flexible payload mounts for field research applications.",
+    "technologies": ["3D printing", "Socket networking", "Wireless telemetry", "Modular payload mounts"],
     "repo": "https://github.com/md-jawad-117/Grad-CAM_visualization_and_CNN_based_Grape_Leaf_Disease_Classification_using_six-Wheeler_Rover",
     "image": "media/robotics-13.webp",
     "animation": null
@@ -163,6 +199,7 @@
     "category": "Computer Vision",
     "summary": "A CPU-only framework that lets a small vision-language model abstain when a yes/no question about an image is risky.",
     "description": "A CPU-only framework that lets a small vision-language model abstain when a yes/no question about an image is risky. SmolVLM-500M answers object-existence questions from the POPE hallucination benchmark, and split conformal prediction decides when it should answer and when it should stay silent. A PyQt6 desktop app returns YES, NO or ABSTAIN beside a heatmap of the regions that supported the answer.",
+    "technologies": ["SmolVLM-500M", "Split conformal prediction", "POPE benchmark", "PyQt6"],
     "repo": "https://github.com/md-jawad-117/VLM_Hallucination_Check",
     "image": "media/vision-01.webp",
     "animation": null
@@ -174,6 +211,7 @@
     "category": "Computer Vision",
     "summary": "A unified end-to-end trainable semantic segmentation framework combining a ResNet-50 semantic backbone with a frequency-aware edge branch that processes Sobel gradient responses alongside RGB input.",
     "description": "A unified end-to-end trainable semantic segmentation framework combining a ResNet-50 semantic backbone with a frequency-aware edge branch that processes Sobel gradient responses alongside RGB input. Scale-adaptive fusion applies LightFusion at fine scales and bidirectional CrossAttnFusion at coarse scales, decoded through an FPN-style pathway and refined by cascaded CRF-as-RNN modules at three resolutions. Evaluated on Cityscapes achieving 70.52% mIoU and 81.62% mDice after CRF refinement, with cross-domain zero-shot generalization confirmed on KITTI driving footage.",
+    "technologies": ["ResNet-50", "Sobel filters", "Cross-attention", "Feature pyramid decoding", "CRF-as-RNN"],
     "repo": "https://github.com/md-jawad-117/CSE756_Project_DualPathCRFNet",
     "image": "media/vision-02.webp",
     "animation": "media/animations/vision-02.gif"
@@ -185,6 +223,7 @@
     "category": "Computer Vision",
     "summary": "A lightweight semantic segmentation framework for high-resolution remote sensing imagery, evaluated on the EarthVQA dataset achieving 65.17% mIoU and 78.26% mDice with near real-time GPU inference.",
     "description": "A lightweight semantic segmentation framework for high-resolution remote sensing imagery, evaluated on the EarthVQA dataset achieving 65.17% mIoU and 78.26% mDice with near real-time GPU inference. Built on a ConvNeXt-Tiny encoder with Global Context modeling, Multi-Head Self-Attention, and a multi-scale boundary-aware decoder. Supports Grad-CAM interpretability and Monte Carlo Dropout uncertainty estimation for explainable, deployment-ready predictions.",
+    "technologies": ["ConvNeXt-Tiny", "Multi-head self-attention", "Grad-CAM", "Monte Carlo dropout"],
     "repo": "https://github.com/md-jawad-117/Lightweight-Remote-Sensing-Segmentation",
     "image": "media/vision-03.webp",
     "animation": null
@@ -196,6 +235,7 @@
     "category": "Computer Vision",
     "summary": "A vision-based robotic system designed to autonomously pollinate tomato plants inside greenhouse environments.",
     "description": "A vision-based robotic system designed to autonomously pollinate tomato plants inside greenhouse environments. The robot uses deep learning to identify flower locations in real time and performs pollination with precise actuator control. The platform runs on Jetson Nano and integrates custom-built localization and visualization tools for flower detection.",
+    "technologies": ["Jetson Nano", "Deep learning for flower detection", "Vision-guided actuation"],
     "repo": null,
     "image": "media/vision-04.webp",
     "animation": null
@@ -207,6 +247,7 @@
     "category": "Computer Vision",
     "summary": "A PyQt5-based real-time interface for synchronized recording of webcam facial video and physiological signals (PPG, HR, SpO2) from the Contec CMS50E pulse oximeter.",
     "description": "A PyQt5-based real-time interface for synchronized recording of webcam facial video and physiological signals (PPG, HR, SpO2) from the Contec CMS50E pulse oximeter. Built for rPPG research with per-frame CSV logging, 30 FPS AVI capture, and automatic 1-second trimming for precise synchronization.",
+    "technologies": ["PyQt5", "Contec CMS50E", "Webcam video capture", "Synchronized PPG logging"],
     "repo": "https://github.com/md-jawad-117/Health-Monitoring-GUI-for-rPPG-Dataset-Collection",
     "image": "media/vision-05.webp",
     "animation": null
@@ -218,6 +259,7 @@
     "category": "Computer Vision",
     "summary": "A deep learning-based classification system for grape leaf diseases deployed on an edge device.",
     "description": "A deep learning-based classification system for grape leaf diseases deployed on an edge device. This project uses CNNs and Grad-CAM visualization to detect diseases such as Black Rot and Leaf Blight in real-time. A custom UI facilitates image classification, folder batch analysis, and heatmap visualization onboard a six-wheeled rover for agricultural automation.",
+    "technologies": ["Convolutional neural networks", "Grad-CAM", "Edge inference"],
     "repo": "https://github.com/md-jawad-117/Grad-CAM_visualization_and_CNN_based_Grape_Leaf_Disease_Classification_using_six-Wheeler_Rover",
     "image": "media/vision-06.webp",
     "animation": null
@@ -229,6 +271,7 @@
     "category": "Applied AI",
     "summary": "A from-scratch PyTorch implementation of Soft Actor-Critic (SAC) with automatic curriculum learning, trained on the LunarLanderContinuous-v3 environment.",
     "description": "A from-scratch PyTorch implementation of Soft Actor-Critic (SAC) with automatic curriculum learning, trained on the LunarLanderContinuous-v3 environment. Rather than exposing the agent to the hardest conditions from the start, training is structured across four progressive difficulty stages, from calm conditions to heavy wind and turbulence, where the agent automatically advances only after demonstrating consistent competence at the current level. This design mirrors sim-to-real transfer pipelines used in physical robot learning, where progressive difficulty is essential for producing policies that generalize beyond the training distribution. The project includes a controlled baseline comparison (direct training on the hardest stage) to empirically demonstrate faster convergence and improved robustness under the curriculum approach. A custom pygame-based simulation renderer replaces the default Gymnasium viewer with a procedurally generated lunar environment, an animated lander with engine flame effects, and a real-time HUD displaying thrust levels, velocity, and leg contact status.",
+    "technologies": ["PyTorch", "Gymnasium", "Pygame", "Soft Actor-Critic", "Curriculum learning"],
     "repo": "https://github.com/md-jawad-117/Curriculum-SAC---Robust-Lunar-Landing",
     "image": "media/systems-01.webp",
     "animation": "media/animations/systems-01.gif"
@@ -240,6 +283,7 @@
     "category": "Applied AI",
     "summary": "A reinforcement learning project built from scratch using Pygame and NumPy where an agent learns to score goals through trial and error.",
     "description": "A reinforcement learning project built from scratch using Pygame and NumPy where an agent learns to score goals through trial and error. Two agents are compared: a tabular Q-learner reaching ~92% win rate, and a Deep Q-Network with continuous observations, experience replay, and a frozen target network reaching 100% win rate. Reward shaping guides positioning, alignment, and kicking behaviour across three training speed modes.",
+    "technologies": ["Pygame", "NumPy", "Tabular Q-learning", "Deep Q-Network (DQN)"],
     "repo": "https://github.com/md-jawad-117/Pygame_RL_Soccer",
     "image": "media/systems-02.webp",
     "animation": "media/animations/systems-02.gif"
@@ -251,6 +295,7 @@
     "category": "Applied AI",
     "summary": "A multi-agent pickup-and-delivery simulation where each robot operates as a fully autonomous agent with its own energy level, workload, position, and task history with no centralized controller.",
     "description": "A multi-agent pickup-and-delivery simulation where each robot operates as a fully autonomous agent with its own energy level, workload, position, and task history with no centralized controller. Task allocation uses an auction-based bidding mechanism where agents compute local costs and compete for parcels, producing emergent global coordination from purely local decisions. Includes fault tolerance via auction timeouts and a reassignment watchdog for failure detection and recovery.",
+    "technologies": ["Python", "Pygame", "NumPy", "Auction-based task allocation"],
     "repo": "https://github.com/md-jawad-117/Decentralized-Multi-Agent-Pickup-and-Delivery-Simulation",
     "image": "media/systems-03.webp",
     "animation": "media/animations/systems-03.gif"
@@ -262,6 +307,7 @@
     "category": "Applied AI",
     "summary": "A lightweight Variational Autoencoder (VAE) trained only on normal bearing data flags anomalies via reconstruction error with no fault labels needed.",
     "description": "A lightweight Variational Autoencoder (VAE) trained only on normal bearing data flags anomalies via reconstruction error with no fault labels needed. Compact time- and frequency-domain features feed the VAE, while percentile/EVT thresholds turn scores into decisions. The model is quantized (INT8) and deployable on edge devices (e.g., Jetson Nano) for real-time, on-device monitoring.",
+    "technologies": ["Python", "TensorFlow", "Variational autoencoders", "Extreme value theory", "INT8 quantization"],
     "repo": "https://github.com/md-jawad-117/Unsupervised_Early_Bearing_Fault_Detection",
     "image": "media/systems-04.webp",
     "animation": "media/animations/systems-04.gif"
@@ -273,6 +319,7 @@
     "category": "Applied AI",
     "summary": "A professional modular simulation framework for multi-robot food delivery dispatching on an obstacle-aware grid map.",
     "description": "A professional modular simulation framework for multi-robot food delivery dispatching on an obstacle-aware grid map. Supports MILP, Nearest-Neighbor, and Greedy dispatch policies with Poisson order arrivals, SLA-aware prioritization, A* pathfinding with path caching, and timestamped CSV/JSON run logging for policy comparison and analysis.",
+    "technologies": ["Python", "NumPy", "Pygame", "PuLP", "Mixed-integer linear programming", "A*"],
     "repo": "https://github.com/md-jawad-117/Modular-Delivery-Robot-Simulation",
     "image": "media/systems-05.webp",
     "animation": null

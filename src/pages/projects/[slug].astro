@@ -15,7 +15,7 @@ const { project } = Astro.props;
     <h1>{project.title}</h1>
     {project.subtitle !== project.title && <p>{project.subtitle}</p>}
   </div>
-  <article class="shell content-section detail-grid">
+  <article class:list={["shell content-section detail-grid", { "wide-demo": project.wideDemo }]}>
     <div>
       <h2>Overview</h2>
       {project.description.split('\n\n').map((paragraph, index) => <p class:list={[index > 0 && 'mt-3']}>{paragraph}</p>)}
@@ -31,3 +31,13 @@ const { project } = Astro.props;
     </figure>}
   </article>
 </Site>
+
+<style>
+  .project-lead h1 { font-weight: 650; }
+
+  @media (min-width: 1000px) {
+    .detail-grid.wide-demo {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+</style>
